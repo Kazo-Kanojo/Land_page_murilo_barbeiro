@@ -47,31 +47,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
+    // --- 3. Lógica do ViaCEP e WhatsApp ---
+    const cepInput = document.getElementById('cep');
+    const ruaInput = document.getElementById('rua');
+    const bairroInput = document.getElementById('bairro');
+    const cidadeInput = document.getElementById('cidade');
+    const ufInput = document.getElementById('uf');
+    const numeroInput = document.getElementById('numero');
+    const complementoInput = document.getElementById('complemento');
     const whatsappForm = document.getElementById('whatsapp-form');
 
+    // Evento que dispara quando o usuário tira o foco do campo de CEP (blur)
+    if (cepInput) {
+        cepInput.addEventListener('blur', async (e) => {
+            // Remove tudo que não for número
+            let cep = e.target.value.replace(/\D/g, ''); 
+
+            if (cep.length === 8) {
+                try {
+                    const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                    const data = await response.json();
+                    
+                    if (!data.erro) {
+                        // Preenche os campos automaticamente
+                        ruaInput.value = data.logradouro;
+                        bairroInput.value = data.bairro;
+                        cidadeInput.value = data.localidade;
+                        ufInput.value = data.uf;
+                        
+                        // Joga o cursor (foco) direto para o campo de número para o usuário não perder tempo
+                        numeroInput.focus(); 
+                    } else {
+                        alert("CEP não encontrado. Verifique os números e tente novamente.");
+                    }
+                } catch (error) {
+                    console.error("Erro ao consultar o ViaCEP:", error);
+                }
+            }
+        });
+    }
+
+    // Envio do formulário para o WhatsApp
     if (whatsappForm) {
         whatsappForm.addEventListener('submit', function(event) {
-            // Evita que a página recarregue (padrão do formulário)
             event.preventDefault();
 
-            // Pega os valores digitados pelo usuário
             const nome = document.getElementById('nome').value;
-            const bairro = document.getElementById('bairro').value;
+            const rua = ruaInput.value;
+            const numero = numeroInput.value;
+            const bairro = bairroInput.value;
+            const cidade = cidadeInput.value;
+            const complemento = complementoInput.value ? ` (${complementoInput.value})` : '';
             
-            // O número do WhatsApp do barbeiro (coloque o número real aqui, com DDI e DDD)
-            // Exemplo: 55 (Brasil) 11 (DDD) 999999999
-            const numeroTelefone = '5511999824001';
+            // O número do WhatsApp do barbeiro
+            const numeroTelefone = '551199982-4001';
 
-            // Monta a mensagem que vai chegar pronta para o barbeiro
-            const mensagem = `Olá, Murilo! Meu nome é ${nome}. Vi o seu portfólio no site e gostaria de saber mais sobre como funciona o atendimento a domicílio e os valores para a região de ${bairro}.`;
+            // Monta a mensagem completa com o endereço formatado
+            const mensagem = `Olá, Murilo! Meu nome é *${nome}*. \n\nVi o seu site e gostaria de consultar os valores e disponibilidade para um atendimento a domicílio.\n\n📍 *Meu Endereço:* ${rua}, ${numero}${complemento} - ${bairro}, ${cidade}.`;
 
-            // Codifica a mensagem para o formato de URL (substitui espaços por %20, etc.)
             const mensagemCodificada = encodeURIComponent(mensagem);
-
-            // Cria o link da API do WhatsApp
             const urlWhatsApp = `https://wa.me/${numeroTelefone}?text=${mensagemCodificada}`;
 
-            // Redireciona o usuário para o WhatsApp (abre em nova aba)
             window.open(urlWhatsApp, '_blank');
         });
     }

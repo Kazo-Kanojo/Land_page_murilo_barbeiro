@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arthur Barber | Alfaiataria Capilar a Domicílio</title>
+    <title>Murilo Barber | Alfaiataria Capilar a Domicílio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -89,12 +89,28 @@
     <section id="contato" class="contact">
         <div class="container">
             <h2 class="section-title">Descubra a Experiência VIP</h2>
-            <p class="contact-subtitle">Pronto para elevar seu estilo sem sair de casa? Preencha os dados abaixo e fale diretamente com o Arthur no WhatsApp para consultar valores e disponibilidade na sua região.</p>
+            <p class="contact-subtitle">Pronto para elevar seu estilo sem sair de casa? Preencha os dados abaixo e fale diretamente com o Murilo no WhatsApp para consultar valores e disponibilidade na sua região.</p>
             
             <form id="whatsapp-form" class="contact-form">
                 <input type="text" id="nome" placeholder="Seu Nome Completo" required>
-                <input type="text" id="bairro" placeholder="Seu Bairro / Condomínio" required>
-                <button type="submit" class="btn-primary" style="background-color: #25D366; color: white;">
+                
+                <div class="form-row">
+                    <input type="text" id="cep" placeholder="CEP (Apenas números)" maxlength="9" required>
+                    <input type="text" id="cidade" placeholder="Cidade" required readonly>
+                    <input type="text" id="uf" placeholder="UF" maxlength="2" required readonly style="max-width: 80px;">
+                </div>
+                
+                <div class="form-row">
+                    <input type="text" id="rua" placeholder="Rua / Avenida" required>
+                    <input type="text" id="numero" placeholder="Número" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="text" id="bairro" placeholder="Bairro" required>
+                    <input type="text" id="complemento" placeholder="Complemento / Condomínio (Opcional)">
+                </div>
+                
+                <button type="submit" class="btn-primary" style="background-color: #25D366; color: white; margin-top: 10px;">
                     Consultar Valores no WhatsApp
                 </button>
             </form>
@@ -103,7 +119,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Arthur Barber. Todos os direitos reservados. Experiência exclusiva a domicílio.</p>
+            <p>&copy; 2026 Murilo Barber. Todos os direitos reservados. Experiência exclusiva a domicílio.</p>
         </div>
     </footer>
 
