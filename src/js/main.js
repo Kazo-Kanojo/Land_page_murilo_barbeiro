@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const complemento = complementoInput.value ? ` (${complementoInput.value})` : '';
             
             // O número do WhatsApp do barbeiro
-            const numeroTelefone = '551199982-4001';
+            const numeroTelefone = '5511999824001';
 
             // Monta a mensagem completa com o endereço formatado
             const mensagem = `Olá, Murilo! Meu nome é *${nome}*. \n\nVi o seu site e gostaria de consultar os valores e disponibilidade para um atendimento a domicílio.\n\n📍 *Meu Endereço:* ${rua}, ${numero}${complemento} - ${bairro}, ${cidade}.`;
