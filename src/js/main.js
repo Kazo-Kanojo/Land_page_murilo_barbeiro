@@ -112,6 +112,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+
+    // --- 4. Lógica do Slider do Portfólio ---
+    
+    // Lista de imagens do portfólio (dados falsos)
+    const portfolioImages = [
+        'src/assets/img/img_portifolio_1.jpeg'
+    ];
+
+    let currentImageIndex = 0; // Começa na primeira imagem
+    const portfolioImgElement = document.getElementById('portfolio-img');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+
+    // Função auxiliar para trocar a imagem com efeito fade
+    function updateImage(index) {
+        // Adiciona classe CSS que deixa a imagem transparente (fade out)
+        portfolioImgElement.classList.add('fade');
+        
+        // Espera o tempo da transição CSS (0.4s) antes de trocar a fonte
+        setTimeout(() => {
+            portfolioImgElement.src = portfolioImages[index];
+            // Remove a classe para a imagem reaparecer (fade in)
+            portfolioImgElement.classList.remove('fade');
+        }, 400); 
+    }
+
+    // Lógica do botão "Próximo"
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            currentImageIndex++;
+            // Se chegar no fim da lista, volta para o começo (loop)
+            if (currentImageIndex >= portfolioImages.length) {
+                currentImageIndex = 0;
+            }
+            updateImage(currentImageIndex);
+        });
+    }
+
+    // Lógica do botão "Anterior"
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            currentImageIndex--;
+            // Se estiver no começo e clicar em anterior, vai para a última (loop)
+            if (currentImageIndex < 0) {
+                currentImageIndex = portfolioImages.length - 1;
+            }
+            updateImage(currentImageIndex);
+        });
+    }
     // Inicia a observação para cada elemento
     elementsToAnimate.forEach(el => {
         observer.observe(el);

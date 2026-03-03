@@ -167,27 +167,92 @@ h1, h2, h3 {
 }
 
 /* Portfólio */
+/* --- Novo Estilo do Portfólio (Slider com Proporção Mantida) --- */
 .portfolio {
     padding: 100px 0;
 }
 
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+.portfolio-slider-container {
+    position: relative;
+    max-width: 900px; /* Aumentei um pouco para valorizar a imagem inteira */
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.portfolio-item img {
+.slider-wrapper {
     width: 100%;
-    height: 350px;
-    object-fit: cover;
-    display: block;
-    filter: grayscale(20%);
-    transition: filter 0.4s ease;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    
+    /* MUDANÇA CHAVE 1: Fundo sutil */
+    /* Se a imagem não preencher tudo, este fundo elegante aparece */
+    background-color: #f0f0f0; 
+    
+    /* MUDANÇA CHAVE 2: Proporção Mágica (Aspect Ratio) */
+    /* Isso força o container a ter sempre uma proporção de 4:3 (largura:altura) */
+    /* Você pode mudar para 16/9 se preferir imagens mais "deitadas" */
+    aspect-ratio: 4 / 3; 
+    
+    /* Garante centralização se a imagem for menor que o container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.portfolio-item img:hover {
-    filter: grayscale(0%);
+.portfolio-item-img {
+    /* MUDANÇA CHAVE 3: Responsividade Total */
+    max-width: 100%;  /* Não deixa a imagem ficar maior que o wrapper */
+    max-height: 100%; /* Não deixa a imagem ficar mais alta que o wrapper */
+    width: auto;      /* Mantém a largura original proporcional */
+    height: auto;     /* Mantém a altura original proporcional */
+    
+    /* MUDANÇA CHAVE 4: Contain */
+    /* Garante que a imagem inteira apareça, sem cortes e sem esticar */
+    object-fit: contain; 
+    
+    display: block;
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* Botões do Slider (Ajuste leve na opacidade para o fundo claro) */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9); /* Mais visível sobre o fundo claro */
+    color: var(--primary-color);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombra leve no botão */
+}
+
+.slider-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.05); /* Pequeno zoom no hover */
+}
+
+.slider-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.prev-btn { left: -25px; } /* Movidos ligeiramente para fora para "flutuar" */
+.next-btn { right: -25px; }
+
+.portfolio-item-img.fade {
+    opacity: 0;
 }
 
 /* Sobre */
@@ -327,6 +392,19 @@ h1, h2, h3 {
         box-shadow: 0 10px 10px rgba(0,0,0,0.05);
     }
 
+    /* Ajuste do Slider no Mobile */
+    .portfolio-slider-container {
+        padding: 0 15px; /* Margem de segurança nas laterais */
+    }
+
+    .prev-btn { left: 5px; } /* Botões voltam para dentro da imagem */
+    .next-btn { right: 5px; }
+
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+    }
+
     .nav-links.active {
         left: 0; /* Desliza o menu para o ecrã */
     }
@@ -334,7 +412,7 @@ h1, h2, h3 {
     .nav-links li {
         margin: 15px 0;
     }
-    
+
     .form-row {
         flex-direction: column;
         gap: 20px;
